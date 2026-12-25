@@ -1,6 +1,6 @@
 // The examples of README.md; test/demo.out holds what this prints.
 from "std" import println
-from "../index" import Faker, Locale
+from "../src/index" import Faker, Locale
 
 fn show(faker: *Faker) {
     local person = faker.person()

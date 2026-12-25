@@ -1,6 +1,6 @@
 // Unit tests: what is made up has the right form, belongs together and comes again from the same seed.
 from "std" import Suite, T, suiteInit, test, suiteRun, expectEq, expectTrue
-from "../index" import Faker, Locale
+from "../src/index" import Faker, Locale
 
 const ROUNDS: i32 = 2000
 
