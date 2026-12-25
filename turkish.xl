@@ -1,0 +1,146 @@
+// Words of the Turkish locale.
+from "place" import Place
+
+export const FEMALE: [str; 145] = [
+    "Aleyna", "Arzu", "Asiye", "Aslı", "Asuman", "Ayla", "Aylin", "Aynur", "Ayşe", "Ayşegül", "Azra", "Bahar", "Banu", "Başak",
+    "Belgin", "Belma", "Beren", "Berna", "Beyza", "Betül", "Buket", "Burcu", "Buse", "Büşra", "Canan", "Cansu", "Cemile",
+    "Ceren", "Ceyda", "Çağla", "Çiçek", "Çiğdem", "Damla", "Deniz", "Derya", "Didem", "Dilan", "Dilek", "Duygu", "Ebru", "Ece",
+    "Eda", "Ela", "Elif", "Emel", "Emine", "Esin", "Esra", "Ezgi", "Fadime", "Fatma", "Feride", "Figen", "Filiz", "Funda",
+    "Gamze", "Gizem", "Gonca", "Gökçe", "Gönül", "Gül", "Gülay", "Gülşen", "Hacer", "Hale", "Hande", "Hatice", "Havva", "Hülya",
+    "Irmak", "Işıl", "İclal", "İpek", "İrem", "Jale", "Kader", "Kübra", "Lale", "Leyla", "Mehtap", "Melek", "Melike", "Melis",
+    "Meltem", "Meral", "Merve", "Meryem", "Mine", "Miray", "Müge", "Naz", "Nazlı", "Nehir", "Nermin", "Nesrin", "Neşe", "Nihal",
+    "Nilgün", "Nur", "Nuray", "Nurcan", "Oya", "Özge", "Özlem", "Pelin", "Pembe", "Perihan", "Pınar", "Rabia", "Reyhan",
+    "Rukiye", "Saadet", "Seda", "Sedef", "Selin", "Selma", "Semra", "Serap", "Sevda", "Sevgi", "Sevim", "Sevinç", "Sibel",
+    "Simge", "Sinem", "Songül", "Sultan", "Suzan", "Şebnem", "Şeyma", "Şule", "Tuba", "Tuğba", "Tuğçe", "Tülay", "Ülkü",
+    "Vildan", "Yasemin", "Yeliz", "Yeşim", "Yıldız", "Zehra", "Zerrin", "Zeynep", "Zübeyde"
+]
+
+export const MALE: [str; 147] = [
+    "Abdullah", "Adem", "Adnan", "Ahmet", "Akın", "Ali", "Alp", "Alper", "Altan", "Anıl", "Arda", "Arif", "Atakan", "Atilla",
+    "Aydın", "Ayhan", "Aykut", "Aziz", "Bahadır", "Barış", "Batuhan", "Bekir", "Berat", "Berk", "Berkay", "Bilal", "Bora",
+    "Burak", "Bülent", "Can", "Celal", "Cem", "Cemal", "Cenk", "Cengiz", "Ceyhun", "Cihan", "Coşkun", "Çağatay", "Çağlar",
+    "Çağrı", "Çetin", "Davut", "Demir", "Doğan", "Doğukan", "Emir", "Emrah", "Emre", "Engin", "Enes", "Ercan", "Erdem", "Erhan",
+    "Erkan", "Erol", "Ersin", "Fatih", "Ferhat", "Fikret", "Fuat", "Furkan", "Gökhan", "Güven", "Hakan", "Halil", "Halit",
+    "Haluk", "Hamza", "Harun", "Hasan", "Hikmet", "Hüseyin", "Ilgaz", "Işık", "İbrahim", "İdris", "İhsan", "İlhan", "İlker",
+    "İsmail", "Kaan", "Kadir", "Kamil", "Kemal", "Kenan", "Kerem", "Koray", "Kutay", "Levent", "Mehmet", "Mert", "Mesut",
+    "Metin", "Murat", "Musa", "Mustafa", "Muzaffer", "Necati", "Nihat", "Nuri", "Oğuz", "Oğuzhan", "Okan", "Onur", "Orhan",
+    "Osman", "Ömer", "Önder", "Özcan", "Özgür", "Polat", "Ramazan", "Recep", "Rıza", "Salih", "Sami", "Selçuk", "Selim",
+    "Serdar", "Serhat", "Serkan", "Sinan", "Soner", "Süleyman", "Şahin", "Şükrü", "Taner", "Tarık", "Tayfun", "Tolga", "Tuncay",
+    "Turan", "Turgut", "Uğur", "Umut", "Ümit", "Vedat", "Volkan", "Yakup", "Yalçın", "Yasin", "Yavuz", "Yiğit", "Yusuf",
+    "Zafer", "Zeki"
+]
+
+export const LAST: [str; 191] = [
+    "Acar", "Akbaş", "Akbulut", "Akça", "Akgül", "Akın", "Aksoy", "Aksu", "Aktaş", "Akyüz", "Alkan", "Altın", "Altıntaş", "Arı",
+    "Arslan", "Aslan", "Atalay", "Ateş", "Avcı", "Ay", "Aydemir", "Aydın", "Aydoğan", "Ayhan", "Aytekin", "Balcı", "Baran",
+    "Baş", "Başaran", "Bayrak", "Bayram", "Bilgin", "Bozkurt", "Bulut", "Can", "Candan", "Ceylan", "Coşkun", "Çakır", "Çakmak",
+    "Çalışkan", "Çelik", "Çetin", "Çetinkaya", "Çiçek", "Çiftçi", "Çoban", "Çolak", "Dağ", "Demir", "Demirbaş", "Demirci",
+    "Demirel", "Demirtaş", "Deniz", "Dinç", "Dinçer", "Doğan", "Doğru", "Duman", "Duran", "Durmaz", "Durmuş", "Ekinci", "Erbaş",
+    "Ercan", "Erdem", "Erdoğan", "Eren", "Ergin", "Erkan", "Erol", "Ersoy", "Ertaş", "Esen", "Fidan", "Gök", "Gökçe", "Gül",
+    "Güler", "Gülen", "Gültekin", "Gümüş", "Gündoğdu", "Gündüz", "Güneş", "Güngör", "Gürbüz", "Gürsoy", "Güven", "Güzel",
+    "Ilgaz", "Işık", "İnan", "İnce", "Kahraman", "Kalkan", "Kaplan", "Kara", "Karaca", "Karadağ", "Karagöz", "Karahan",
+    "Karakaş", "Karakaya", "Karakoç", "Karakuş", "Karataş", "Kartal", "Kaya", "Kaynak", "Keleş", "Keskin", "Kılıç", "Kılınç",
+    "Kır", "Kırmızı", "Kocabaş", "Koç", "Koçak", "Korkmaz", "Köse", "Kurt", "Kuş", "Küçük", "Oral", "Orhan", "Öner", "Öz",
+    "Özcan", "Özçelik", "Özdemir", "Özen", "Özer", "Özgür", "Özkan", "Özkaya", "Öztürk", "Parlak", "Pehlivan", "Polat",
+    "Sağlam", "Sarı", "Sevinç", "Sezer", "Sezgin", "Soylu", "Sönmez", "Şahin", "Şeker", "Şen", "Şentürk", "Şimşek", "Taş",
+    "Taşçı", "Taşdemir", "Taşkın", "Tekin", "Temel", "Toprak", "Topal", "Topçu", "Tosun", "Tuna", "Tunç", "Turan", "Türk",
+    "Türkmen", "Uçar", "Uğur", "Uluç", "Ulusoy", "Uslu", "Uysal", "Uzun", "Ünal", "Ünlü", "Vural", "Yalçın", "Yaman", "Yavuz",
+    "Yazıcı", "Yeşil", "Yıldırım", "Yıldız", "Yılmaz", "Yiğit", "Yüce", "Yücel", "Yüksel", "Zengin"
+]
+
+/// A district, its province and the first two digits of its post codes, the number of the province.
+export const PLACES: [Place; 50] = [
+    Place { city: "Kadıköy", region: "İstanbul", post: "34" },
+    Place { city: "Beşiktaş", region: "İstanbul", post: "34" },
+    Place { city: "Şişli", region: "İstanbul", post: "34" },
+    Place { city: "Üsküdar", region: "İstanbul", post: "34" },
+    Place { city: "Bakırköy", region: "İstanbul", post: "34" },
+    Place { city: "Maltepe", region: "İstanbul", post: "34" },
+    Place { city: "Ataşehir", region: "İstanbul", post: "34" },
+    Place { city: "Çankaya", region: "Ankara", post: "06" },
+    Place { city: "Keçiören", region: "Ankara", post: "06" },
+    Place { city: "Yenimahalle", region: "Ankara", post: "06" },
+    Place { city: "Etimesgut", region: "Ankara", post: "06" },
+    Place { city: "Konak", region: "İzmir", post: "35" },
+    Place { city: "Karşıyaka", region: "İzmir", post: "35" },
+    Place { city: "Bornova", region: "İzmir", post: "35" },
+    Place { city: "Buca", region: "İzmir", post: "35" },
+    Place { city: "Nilüfer", region: "Bursa", post: "16" },
+    Place { city: "Osmangazi", region: "Bursa", post: "16" },
+    Place { city: "Yıldırım", region: "Bursa", post: "16" },
+    Place { city: "Muratpaşa", region: "Antalya", post: "07" },
+    Place { city: "Kepez", region: "Antalya", post: "07" },
+    Place { city: "Alanya", region: "Antalya", post: "07" },
+    Place { city: "Seyhan", region: "Adana", post: "01" },
+    Place { city: "Çukurova", region: "Adana", post: "01" },
+    Place { city: "Selçuklu", region: "Konya", post: "42" },
+    Place { city: "Meram", region: "Konya", post: "42" },
+    Place { city: "Şahinbey", region: "Gaziantep", post: "27" },
+    Place { city: "Şehitkamil", region: "Gaziantep", post: "27" },
+    Place { city: "Mezitli", region: "Mersin", post: "33" },
+    Place { city: "Tarsus", region: "Mersin", post: "33" },
+    Place { city: "Melikgazi", region: "Kayseri", post: "38" },
+    Place { city: "Kocasinan", region: "Kayseri", post: "38" },
+    Place { city: "Odunpazarı", region: "Eskişehir", post: "26" },
+    Place { city: "Tepebaşı", region: "Eskişehir", post: "26" },
+    Place { city: "İzmit", region: "Kocaeli", post: "41" },
+    Place { city: "Gebze", region: "Kocaeli", post: "41" },
+    Place { city: "Adapazarı", region: "Sakarya", post: "54" },
+    Place { city: "Pamukkale", region: "Denizli", post: "20" },
+    Place { city: "İlkadım", region: "Samsun", post: "55" },
+    Place { city: "Atakum", region: "Samsun", post: "55" },
+    Place { city: "Ortahisar", region: "Trabzon", post: "61" },
+    Place { city: "Bodrum", region: "Muğla", post: "48" },
+    Place { city: "Fethiye", region: "Muğla", post: "48" },
+    Place { city: "Kayapınar", region: "Diyarbakır", post: "21" },
+    Place { city: "Haliliye", region: "Şanlıurfa", post: "63" },
+    Place { city: "Battalgazi", region: "Malatya", post: "44" },
+    Place { city: "Yakutiye", region: "Erzurum", post: "25" },
+    Place { city: "İpekyolu", region: "Van", post: "65" },
+    Place { city: "Süleymanpaşa", region: "Tekirdağ", post: "59" },
+    Place { city: "Merkezefendi", region: "Denizli", post: "20" },
+    Place { city: "Karesi", region: "Balıkesir", post: "10" }
+]
+
+export const STREETS: [str; 52] = [
+    "Akasya", "Akşemsettin", "Anadolu", "Ardıç", "Atatürk", "Bağlar", "Bahar", "Barbaros", "Barış", "Başak", "Cumhuriyet",
+    "Çamlık", "Çınar", "Çiçek", "Defne", "Deniz", "Fatih", "Fevzipaşa", "Gazi", "Gelincik", "Gül", "Güneş", "Güvercin",
+    "Hürriyet", "Ihlamur", "İnönü", "İstasyon", "İstiklal", "Kardelen", "Karanfil", "Kavak", "Kestane", "Kültür", "Lale",
+    "Leylak", "Manolya", "Menekşe", "Mimarsinan", "Nergis", "Okul", "Orkide", "Papatya", "Pınar", "Sakarya", "Sümbül", "Söğüt",
+    "Şehitler", "Yasemin", "Yıldız", "Zafer", "Zambak", "Zeytin"
+]
+
+export const STREET_KINDS: [str; 3] = [
+    "Sokak", "Caddesi", "Bulvarı"
+]
+
+export const COMPANY_KINDS: [str; 15] = [
+    "A.Ş.", "Ltd. Şti.", "Holding", "İnşaat A.Ş.", "Gıda Ltd. Şti.", "Tekstil A.Ş.", "Yazılım A.Ş.", "Lojistik A.Ş.",
+    "Otomotiv Ltd. Şti.", "Enerji A.Ş.", "Mobilya Ltd. Şti.", "Turizm A.Ş.", "Tarım Ltd. Şti.", "Danışmanlık", "ve Oğulları"
+]
+
+export const JOBS: [str; 58] = [
+    "Akademisyen", "Aşçı", "Avukat", "Bankacı", "Bilgisayar Mühendisi", "Biyolog", "Çevirmen", "Çiçekçi", "Çiftçi",
+    "Diş Hekimi", "Diyetisyen", "Doktor", "Editör", "Eczacı", "Ekonomist", "Elektrikçi", "Emlakçı", "Fırıncı", "Fizyoterapist",
+    "Fotoğrafçı", "Garson", "Gazeteci", "Grafik Tasarımcı", "Güvenlik Görevlisi", "Hakim", "Hemşire", "İllüstratör",
+    "İnşaat Mühendisi", "İtfaiyeci", "Kaptan", "Kasiyer", "Kimyager", "Kuaför", "Kurye", "Kütüphaneci", "Makine Mühendisi",
+    "Marangoz", "Mimar", "Muhasebeci", "Müzisyen", "Ofis Müdürü", "Öğretmen", "Pazarlama Uzmanı", "Pilot", "Proje Yöneticisi",
+    "Psikolog", "Satış Müdürü", "Sistem Yöneticisi", "Şoför", "Tasarımcı", "Teknisyen", "Terzi", "Tesisatçı", "Turist Rehberi",
+    "Veri Analisti", "Veteriner", "Yazar", "Yazılım Geliştirici"
+]
+
+export const ADJECTIVES: [str; 22] = [
+    "Dayanıklı", "Doğal", "El Yapımı", "Ergonomik", "Geniş", "Hafif", "Kaliteli", "Katlanır", "Klasik", "Kompakt", "Kullanışlı",
+    "Küçük", "Modern", "Pratik", "Sade", "Sağlam", "Sessiz", "Sıcak", "Şık", "Taşınabilir", "Yumuşak", "Zarif"
+]
+
+export const MATERIALS: [str; 20] = [
+    "Ahşap", "Bakır", "Bambu", "Bronz", "Cam", "Çelik", "Deri", "Granit", "Kadife", "Keten", "Kauçuk", "Mermer", "Pamuklu",
+    "Plastik", "Porselen", "Seramik", "Taş", "Yün", "Meşe", "Ceviz"
+]
+
+export const THINGS: [str; 33] = [
+    "Ayakkabı", "Ayna", "Battaniye", "Bardak", "Bıçak", "Çanta", "Çaydanlık", "Çerçeve", "Cüzdan", "Defter", "Eldiven", "Halı",
+    "Havlu", "Kalem", "Kanepe", "Kase", "Kaşık", "Klavye", "Kutu", "Lamba", "Masa", "Perde", "Raf", "Saat", "Sandalye", "Sepet",
+    "Şapka", "Şemsiye", "Şişe", "Tabak", "Tava", "Vazo", "Yastık"
+]

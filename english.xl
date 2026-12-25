@@ -1,0 +1,143 @@
+// Words of the English locale: United States names and places.
+from "place" import Place
+
+export const FEMALE: [str; 112] = [
+    "Abigail", "Alice", "Amanda", "Amy", "Andrea", "Angela", "Anna", "Ashley", "Audrey", "Barbara", "Beatrice", "Bella",
+    "Brenda", "Brooke", "Camila", "Caroline", "Catherine", "Charlotte", "Chloe", "Christine", "Claire", "Daisy", "Danielle",
+    "Deborah", "Diana", "Dorothy", "Eleanor", "Elizabeth", "Ella", "Emily", "Emma", "Erin", "Eva", "Evelyn", "Faith", "Fiona",
+    "Florence", "Frances", "Gabriella", "Georgia", "Grace", "Hannah", "Harper", "Hazel", "Heather", "Helen", "Holly", "Irene",
+    "Iris", "Isabella", "Ivy", "Jane", "Janet", "Jasmine", "Jennifer", "Jessica", "Joan", "Josephine", "Joyce", "Julia",
+    "Karen", "Kate", "Kayla", "Kimberly", "Laura", "Lauren", "Leah", "Lillian", "Lily", "Linda", "Lucy", "Lydia", "Madison",
+    "Margaret", "Maria", "Martha", "Mary", "Megan", "Melissa", "Mia", "Michelle", "Molly", "Naomi", "Natalie", "Nicole", "Nora",
+    "Olivia", "Paige", "Pamela", "Patricia", "Penelope", "Phoebe", "Rachel", "Rebecca", "Rose", "Ruby", "Ruth", "Sandra",
+    "Sara", "Savannah", "Sharon", "Sofia", "Stella", "Susan", "Sylvia", "Teresa", "Valerie", "Victoria", "Violet", "Vivian",
+    "Wendy", "Zoe"
+]
+
+export const MALE: [str; 124] = [
+    "Aaron", "Adam", "Adrian", "Alan", "Albert", "Alexander", "Andrew", "Anthony", "Arthur", "Austin", "Benjamin", "Blake",
+    "Brandon", "Brian", "Bruce", "Caleb", "Cameron", "Carl", "Charles", "Christian", "Christopher", "Cole", "Connor", "Daniel",
+    "David", "Dean", "Dennis", "Derek", "Dominic", "Donald", "Douglas", "Dylan", "Edward", "Eli", "Elliot", "Eric", "Ethan",
+    "Evan", "Felix", "Francis", "Frank", "Gabriel", "George", "Gerald", "Gordon", "Grant", "Gregory", "Harold", "Harry",
+    "Henry", "Howard", "Hugo", "Ian", "Isaac", "Jack", "Jacob", "James", "Jason", "Jeffrey", "Jeremy", "Jesse", "Joel", "John",
+    "Jonathan", "Joseph", "Joshua", "Julian", "Justin", "Keith", "Kenneth", "Kevin", "Kyle", "Lawrence", "Leo", "Leonard",
+    "Liam", "Logan", "Louis", "Lucas", "Luke", "Marcus", "Mark", "Martin", "Mason", "Matthew", "Max", "Michael", "Miles",
+    "Nathan", "Nicholas", "Noah", "Oliver", "Oscar", "Owen", "Patrick", "Paul", "Peter", "Philip", "Ralph", "Raymond",
+    "Richard", "Robert", "Roger", "Ronald", "Roy", "Russell", "Ryan", "Samuel", "Scott", "Sean", "Sebastian", "Simon",
+    "Stephen", "Steven", "Theodore", "Thomas", "Timothy", "Toby", "Tyler", "Victor", "Vincent", "Walter", "William", "Zachary"
+]
+
+export const LAST: [str; 200] = [
+    "Adams", "Allen", "Anderson", "Armstrong", "Bailey", "Baker", "Barnes", "Bennett", "Bishop", "Black", "Boyd", "Bradley",
+    "Brooks", "Brown", "Bryant", "Burke", "Burns", "Butler", "Campbell", "Carpenter", "Carroll", "Carter", "Chapman", "Chavez",
+    "Clark", "Cole", "Coleman", "Collins", "Cook", "Cooper", "Cox", "Crawford", "Cruz", "Cunningham", "Daniels", "Davis",
+    "Diaz", "Dixon", "Duncan", "Dunn", "Edwards", "Elliott", "Ellis", "Evans", "Ferguson", "Fisher", "Fletcher", "Ford",
+    "Foster", "Fox", "Freeman", "Garcia", "Gardner", "Gibson", "Gomez", "Gonzalez", "Gordon", "Graham", "Grant", "Gray",
+    "Green", "Griffin", "Hall", "Hamilton", "Hansen", "Harper", "Harris", "Harrison", "Hart", "Harvey", "Hawkins", "Hayes",
+    "Henderson", "Hernandez", "Hicks", "Hill", "Holmes", "Howard", "Hudson", "Hughes", "Hunt", "Hunter", "Jackson", "Jenkins",
+    "Jensen", "Johnson", "Jones", "Jordan", "Kelley", "Kelly", "Kennedy", "Kim", "King", "Knight", "Lane", "Larson", "Lawrence",
+    "Lee", "Lewis", "Long", "Lopez", "Marshall", "Martin", "Martinez", "Mason", "Matthews", "McDonald", "Mendoza", "Meyer",
+    "Miller", "Mills", "Mitchell", "Moore", "Morales", "Morgan", "Morris", "Murphy", "Murray", "Myers", "Nelson", "Nguyen",
+    "Nichols", "Olson", "Ortiz", "Owens", "Palmer", "Parker", "Patterson", "Payne", "Perez", "Perkins", "Perry", "Peters",
+    "Peterson", "Phillips", "Pierce", "Porter", "Powell", "Price", "Ramirez", "Ramos", "Reed", "Reyes", "Reynolds", "Rice",
+    "Richardson", "Riley", "Rivera", "Roberts", "Robertson", "Robinson", "Rodriguez", "Rogers", "Rose", "Ross", "Ruiz",
+    "Russell", "Ryan", "Sanchez", "Sanders", "Schmidt", "Scott", "Shaw", "Simmons", "Simpson", "Smith", "Snyder", "Spencer",
+    "Stephens", "Stevens", "Stewart", "Stone", "Sullivan", "Taylor", "Thomas", "Thompson", "Torres", "Tucker", "Turner",
+    "Wagner", "Walker", "Wallace", "Ward", "Warren", "Washington", "Watkins", "Watson", "Weaver", "Webb", "Wells", "West",
+    "Wheeler", "White", "Williams", "Willis", "Wilson", "Wood", "Woods", "Wright", "Young"
+]
+
+/// A city, its state and the first three digits of its ZIP codes.
+export const PLACES: [Place; 46] = [
+    Place { city: "New York", region: "NY", post: "100" },
+    Place { city: "Buffalo", region: "NY", post: "142" },
+    Place { city: "Boston", region: "MA", post: "021" },
+    Place { city: "Philadelphia", region: "PA", post: "191" },
+    Place { city: "Pittsburgh", region: "PA", post: "152" },
+    Place { city: "Baltimore", region: "MD", post: "212" },
+    Place { city: "Richmond", region: "VA", post: "232" },
+    Place { city: "Charlotte", region: "NC", post: "282" },
+    Place { city: "Atlanta", region: "GA", post: "303" },
+    Place { city: "Miami", region: "FL", post: "331" },
+    Place { city: "Orlando", region: "FL", post: "328" },
+    Place { city: "Tampa", region: "FL", post: "336" },
+    Place { city: "Nashville", region: "TN", post: "372" },
+    Place { city: "Memphis", region: "TN", post: "381" },
+    Place { city: "Louisville", region: "KY", post: "402" },
+    Place { city: "Columbus", region: "OH", post: "432" },
+    Place { city: "Cleveland", region: "OH", post: "441" },
+    Place { city: "Cincinnati", region: "OH", post: "452" },
+    Place { city: "Indianapolis", region: "IN", post: "462" },
+    Place { city: "Detroit", region: "MI", post: "482" },
+    Place { city: "Milwaukee", region: "WI", post: "532" },
+    Place { city: "Minneapolis", region: "MN", post: "554" },
+    Place { city: "Chicago", region: "IL", post: "606" },
+    Place { city: "St. Louis", region: "MO", post: "631" },
+    Place { city: "Kansas City", region: "MO", post: "641" },
+    Place { city: "Omaha", region: "NE", post: "681" },
+    Place { city: "New Orleans", region: "LA", post: "701" },
+    Place { city: "Oklahoma City", region: "OK", post: "731" },
+    Place { city: "Tulsa", region: "OK", post: "741" },
+    Place { city: "Dallas", region: "TX", post: "752" },
+    Place { city: "Houston", region: "TX", post: "770" },
+    Place { city: "San Antonio", region: "TX", post: "782" },
+    Place { city: "Austin", region: "TX", post: "787" },
+    Place { city: "Denver", region: "CO", post: "802" },
+    Place { city: "Salt Lake City", region: "UT", post: "841" },
+    Place { city: "Phoenix", region: "AZ", post: "850" },
+    Place { city: "Tucson", region: "AZ", post: "857" },
+    Place { city: "Albuquerque", region: "NM", post: "871" },
+    Place { city: "Las Vegas", region: "NV", post: "891" },
+    Place { city: "Los Angeles", region: "CA", post: "900" },
+    Place { city: "San Diego", region: "CA", post: "921" },
+    Place { city: "San Francisco", region: "CA", post: "941" },
+    Place { city: "Sacramento", region: "CA", post: "958" },
+    Place { city: "Portland", region: "OR", post: "972" },
+    Place { city: "Seattle", region: "WA", post: "981" },
+    Place { city: "Spokane", region: "WA", post: "992" }
+]
+
+export const STREETS: [str; 60] = [
+    "Adams", "Birch", "Bridge", "Broad", "Cedar", "Center", "Cherry", "Chestnut", "Church", "Clark", "College", "Court",
+    "Division", "Elm", "Forest", "Franklin", "Garden", "Grant", "Grove", "Highland", "Hill", "Jackson", "Jefferson", "Lake",
+    "Laurel", "Liberty", "Lincoln", "Locust", "Madison", "Main", "Maple", "Market", "Meadow", "Mill", "Monroe", "Mulberry",
+    "Oak", "Park", "Pearl", "Pine", "Pleasant", "Poplar", "Prospect", "Railroad", "Ridge", "River", "School", "Spring",
+    "Spruce", "State", "Summit", "Sunset", "Sycamore", "Valley", "Vine", "Walnut", "Washington", "Water", "Willow", "Winter"
+]
+
+export const STREET_KINDS: [str; 8] = [
+    "Street", "Avenue", "Road", "Lane", "Drive", "Court", "Boulevard", "Way"
+]
+
+export const COMPANY_KINDS: [str; 15] = [
+    "Group", "Inc.", "LLC", "Partners", "Labs", "Systems", "Industries", "& Sons", "Holdings", "Studio", "Logistics",
+    "Consulting", "Foods", "Software", "Energy"
+]
+
+export const JOBS: [str; 60] = [
+    "Accountant", "Architect", "Art Director", "Baker", "Biologist", "Bus Driver", "Carpenter", "Chef", "Civil Engineer",
+    "Copywriter", "Customer Support Agent", "Data Analyst", "Database Administrator", "Dentist", "Economist", "Editor",
+    "Electrician", "Event Planner", "Farmer", "Financial Analyst", "Firefighter", "Florist", "Graphic Designer",
+    "Hotel Manager", "Illustrator", "Interpreter", "Journalist", "Judge", "Lawyer", "Librarian", "Machine Operator",
+    "Marketing Manager", "Mechanic", "Musician", "Nurse", "Office Manager", "Optician", "Pharmacist", "Photographer",
+    "Physicist", "Pilot", "Plumber", "Product Manager", "Project Manager", "Psychologist", "Real Estate Agent", "Recruiter",
+    "Research Scientist", "Sales Manager", "Security Engineer", "Social Worker", "Software Engineer", "Surgeon",
+    "System Administrator", "Teacher", "Technical Writer", "Translator", "Travel Agent", "Veterinarian", "Web Developer"
+]
+
+export const ADJECTIVES: [str; 30] = [
+    "Bright", "Classic", "Compact", "Durable", "Elegant", "Ergonomic", "Fresh", "Handmade", "Heavy", "Light", "Modern",
+    "Natural", "Portable", "Practical", "Premium", "Quiet", "Recycled", "Rustic", "Silent", "Simple", "Sleek", "Small", "Smart",
+    "Smooth", "Soft", "Solid", "Sturdy", "Tiny", "Vintage", "Warm"
+]
+
+export const MATERIALS: [str; 20] = [
+    "Bamboo", "Bronze", "Ceramic", "Copper", "Cotton", "Glass", "Granite", "Leather", "Linen", "Marble", "Oak", "Paper",
+    "Plastic", "Rubber", "Silk", "Steel", "Stone", "Walnut", "Wooden", "Wool"
+]
+
+export const THINGS: [str; 37] = [
+    "Backpack", "Bag", "Basket", "Bench", "Blanket", "Bottle", "Bowl", "Box", "Chair", "Clock", "Cup", "Curtain", "Desk",
+    "Frame", "Gloves", "Hat", "Keyboard", "Knife", "Lamp", "Mirror", "Mug", "Notebook", "Pan", "Pencil", "Pillow", "Plate",
+    "Rug", "Shelf", "Shoes", "Sofa", "Spoon", "Table", "Towel", "Umbrella", "Vase", "Wallet", "Watch"
+]

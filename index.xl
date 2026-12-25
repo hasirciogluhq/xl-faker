@@ -1,0 +1,3 @@
+// xl-faker: made-up data for tests and demos.
+export { Faker, Locale, Person } from "faker"
+export { Place } from "place"

@@ -1,0 +1,122 @@
+// Unit tests: what is made up has the right form, belongs together and comes again from the same seed.
+from "std" import Suite, T, suiteInit, test, suiteRun, expectEq, expectTrue
+from "../index" import Faker, Locale
+
+const ROUNDS: i32 = 2000
+
+fn sameSeed(t: *T) {
+    local a = Faker(42, Locale.Turkish)
+    local b = Faker(42, Locale.Turkish)
+    local other = Faker(43, Locale.Turkish)
+    local different = 0
+    for i in 0..100 {
+        local text = a.paragraph()
+        expectTrue(t, text.asStr() == b.paragraph().asStr())
+        if text.asStr() != other.paragraph().asStr() { different += 1 }
+    }
+    expectTrue(t, different > 95)
+}
+
+/// Without a seed every faker is new.
+fn noSeed(t: *T) {
+    local a = Faker()
+    local b = Faker(Locale.Turkish)
+    expectTrue(t, a.uuid().asStr() != b.uuid().asStr())
+}
+
+fn chance(t: *T) {
+    local faker = Faker(1)
+    local hits = 0
+    local seen: [i32; 3] = [0; 3]
+    for i in 0..ROUNDS {
+        local n = faker.between(-2, 2)
+        expectTrue(t, n >= -2 && n <= 2)
+        local f = faker.float(1.5, 2.5)
+        expectTrue(t, f >= 1.5 && f < 2.5)
+        if faker.chance(25) { hits += 1 }
+        expectTrue(t, !faker.chance(0) && faker.chance(100))
+        seen[faker.pick([0, 1, 2][..]) as usize] += 1
+    }
+    expectTrue(t, hits > 400 && hits < 600)
+    for count in seen { expectTrue(t, *count > 550 && *count < 790) }
+}
+
+/// Whether `s` holds nothing but ASCII letters, digits and `extra`.
+fn plain(s: str, extra: str) -> bool {
+    for c in s {
+        local known = (c >= b'a' && c <= b'z') || (c >= b'0' && c <= b'9')
+        for e in extra { if c == e { known = true } }
+        if !known { return false }
+    }
+    return true
+}
+
+fn people(t: *T) {
+    for locale in [Locale.English, Locale.Turkish] {
+        local faker = Faker(5, *locale)
+        for i in 0..ROUNDS {
+            local person = faker.person()
+            expectTrue(t, plain(person.username.asStr(), "-."))
+            expectTrue(t, person.email.startsWith(person.username.asStr()) && person.email.contains("@example."))
+            expectTrue(t, person.name().startsWith(person.firstName.asStr()) && person.name().endsWith(person.lastName.asStr()))
+            expectEq(t, person.birthday.length() as i64, 10)
+            local phone = person.phone.asStr()
+            expectTrue(t, *locale == Locale.Turkish ? person.phone.startsWith("+90 ") && person.phone.contains(" 000 ") && phone.len == 17
+                                                   : person.phone.startsWith("+1 ") && person.phone.contains("-555-01") && phone.len == 15)
+        }
+    }
+}
+
+fn turkishNames(t: *T) {
+    local faker = Faker(3, Locale.Turkish)
+    expectTrue(t, faker.usernameOf("Çağrı", "Işık").startsWith("cagri.isik"))
+}
+
+fn dates(t: *T) {
+    local faker = Faker(9)
+    for i in 0..ROUNDS {
+        local date = faker.date(2024, 2024)
+        expectTrue(t, date.startsWith("2024-") && date.length() == 10)
+    }
+}
+
+fn internet(t: *T) {
+    local faker = Faker(11, Locale.Turkish)
+    for i in 0..ROUNDS {
+        local uuid = faker.uuid()
+        expectTrue(t, uuid.length() == 36 && uuid.asStr()[14] == b'4' && plain(uuid.asStr(), "-"))
+        expectTrue(t, plain(faker.domain().asStr(), ".-") && faker.domain().endsWith(".example"))
+        expectTrue(t, faker.url().startsWith("https://"))
+        expectEq(t, faker.ipv6().length() as i64, 38)
+        expectEq(t, faker.mac().length() as i64, 17)
+        expectEq(t, faker.color().length() as i64, 7)
+    }
+}
+
+fn text(t: *T) {
+    local faker = Faker(13)
+    expectEq(t, faker.words(0).length() as i64, 0)
+    for i in 0..ROUNDS {
+        expectEq(t, faker.words(5).split(" ").length() as i64, 5)
+        local sentence = faker.sentence()
+        expectTrue(t, sentence.asStr()[0] >= b'A' && sentence.asStr()[0] <= b'Z' && sentence.endsWith("."))
+        local filled = faker.fill("a#-?")
+        expectTrue(t, filled.length() == 4 && filled.startsWith("a") && filled.asStr()[1] <= b'9' && filled.asStr()[3] >= b'a')
+        local price = faker.price(3, 4)
+        expectTrue(t, price.length() == 4 && (price.startsWith("3.") || price.asStr() == "4.00"))
+    }
+}
+
+@entry fn main() -> i32 {
+    local s = Suite { }
+    suiteInit(&s)
+    test(&s, "same seed", sameSeed)
+    test(&s, "no seed", noSeed)
+    test(&s, "chance", chance)
+    test(&s, "people", people)
+    test(&s, "Turkish names", turkishNames)
+    test(&s, "dates", dates)
+    test(&s, "internet", internet)
+    test(&s, "text", text)
+    return suiteRun(&s)
+}
