@@ -1,0 +1,24 @@
+// The examples of README.md; test/demo.out holds what this prints.
+from "std" import println
+from "../index" import Faker, Locale
+
+fn show(faker: *Faker) {
+    local person = faker.person()
+    println("{}, {}, born {}", &person.name(), &person.job, &person.birthday)
+    println("{}  {}", &person.email, &person.phone)
+    println("{}", &person.address)
+    println("{}: {} for {}", &faker.company(), &faker.product(), &faker.price(5, 200))
+}
+
+@entry fn main() -> i32 {
+    local english = Faker(7)
+    show(&english)
+    local turkish = Faker(7, Locale.Turkish)
+    show(&turkish)
+    println("{}", &english.url())
+    println("{} {} {}", &english.ipv4(), &english.ipv6(), &english.mac())
+    println("{} {}", &english.uuid(), &english.color())
+    println("{} {}", english.pick(["small", "medium", "large"][..]), &english.fill("??-####"))
+    println("{}", &english.paragraph())
+    return 0
+}

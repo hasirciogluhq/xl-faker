@@ -1,0 +1,2 @@
+/// A city, the region around it and how its post codes start.
+export struct Place { city: str, region: str, post: str }

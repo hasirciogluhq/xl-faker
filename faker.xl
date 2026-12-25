@@ -1,0 +1,274 @@
+// The faker: a random generator and the words it picks from.
+from "std" import String, Vec, Xoshiro256, randomU64, fmtAppend
+from "std/time/date" import daysFromCivil, civilFromDays
+from "github.com/hasirciogluhq/xl-slug" import slugify
+from "place" import Place
+import * as english from "english"
+import * as turkish from "turkish"
+from "lorem" import LOREM
+
+/// Whose names, places and jobs. Filler text and the internet are the same for all.
+export enum Locale: u8 {
+    English = 0         // of the United States
+    Turkish = 1
+}
+
+/// Someone whose parts belong together: the user name and the address of the mail come from the name.
+export class Person {
+    firstName: String
+    lastName: String
+    username: String
+    email: String
+    phone: String
+    address: String
+    birthday: String     // YYYY-MM-DD
+    job: String
+
+    /// `Ada Lovelace`.
+    fn name(self) -> String { return join(self.firstName.asStr(), " ", self.lastName.asStr()) }
+}
+
+/// Makes up data. The same seed and the same calls give the same data on every system.
+export class Faker {
+    random: Xoshiro256
+    locale: Locale
+
+    /// Other data on every run.
+    fn init(self) { self.start(randomU64(), Locale.English) }
+    fn init(self, locale: Locale) { self.start(randomU64(), locale) }
+    fn init(self, seed: u64) { self.start(seed, Locale.English) }
+    fn init(self, seed: u64, locale: Locale) { self.start(seed, locale) }
+
+    fn start(self, seed: u64, locale: Locale) {
+        self.random = Xoshiro256(seed)
+        self.locale = locale
+    }
+    // Chance
+
+    /// A number from `low` to `high`, both included.
+    fn between(self, low: i64, high: i64) -> i64 { return self.random.between(low, high) }
+
+    /// A number from `low` up to `high`.
+    fn float(self, low: f64, high: f64) -> f64 { return low + (high - low) * self.random.float64() }
+
+    /// true in `percent` of 100 calls.
+    fn chance(self, percent: i64) -> bool { return self.random.between(1, 100) <= percent }
+
+    /// One of `values`, which must not be empty.
+    fn pick<T>(self, values: []T) -> T { return values[self.random.below(values.len as u64) as usize] }
+
+    /// `pattern` with a digit for every `#` and a small letter for every `?`.
+    fn fill(self, pattern: str) -> String {
+        local out = String()
+        for c in pattern {
+            if c == b'#' { out.push(b'0' + self.random.below(10) as u8) }
+            else if c == b'?' { out.push(b'a' + self.random.below(26) as u8) }
+            else { out.push(c) }
+        }
+        return out
+    }
+
+    /// One of the words of the locale.
+    fn word(self, english: []str, turkish: []str) -> str { return self.pick(self.locale == Locale.Turkish ? turkish : english) }
+
+    // People
+
+    fn firstName(self) -> String { return self.chance(50) ? self.femaleName() : self.maleName() }
+    fn femaleName(self) -> String { return String(self.word(english.FEMALE[..], turkish.FEMALE[..])) }
+    fn maleName(self) -> String { return String(self.word(english.MALE[..], turkish.MALE[..])) }
+    fn lastName(self) -> String { return String(self.word(english.LAST[..], turkish.LAST[..])) }
+    fn name(self) -> String { return join(self.firstName().asStr(), " ", self.lastName().asStr()) }
+    fn job(self) -> String { return String(self.word(english.JOBS[..], turkish.JOBS[..])) }
+
+    fn person(self) -> Person {
+        local first = self.firstName()
+        local last = self.lastName()
+        local username = self.usernameOf(first.asStr(), last.asStr())
+        local email = join(username.asStr(), "@", self.mailHost())
+        return Person {
+            firstName: first, lastName: last, username: username, email: email, phone: self.phone(), address: self.address(),
+            birthday: self.date(1950, 2005), job: self.job()
+        }
+    }
+
+    /// `ada.lovelace42`: ASCII, whatever the name.
+    fn usernameOf(self, first: str, last: str) -> String {
+        local out = join(slugify(first).asStr(), ".", slugify(last).asStr())
+        fmtAppend(&out, "{}", self.between(1, 999))
+        return out
+    }
+
+    fn username(self) -> String { return self.usernameOf(self.firstName().asStr(), self.lastName().asStr()) }
+
+    /// A number nobody has: 555-0100 to 555-0199 are kept for fiction in the United States. Turkey keeps none; its numbers here start
+    /// with 000 after the area code.
+    fn phone(self) -> String {
+        if self.locale == Locale.Turkish { return self.fill(self.pick(["+90 212 000 ## ##", "+90 312 000 ## ##", "+90 232 000 ## ##"][..])) }
+        local out = String()
+        fmtAppend(&out, "+1 {}", self.pick([212, 213, 303, 312, 404, 415, 512, 617, 702, 206][..]))
+        out.append(self.fill("-555-01##").asStr())
+        return out
+    }
+
+    // Places
+
+    fn place(self) -> Place { return self.pick(self.locale == Locale.Turkish ? turkish.PLACES[..] : english.PLACES[..]) }
+    fn city(self) -> String { return String(self.place().city) }
+
+    /// A street and a house number.
+    fn street(self) -> String {
+        local out = String()
+        local name = self.word(english.STREETS[..], turkish.STREETS[..])
+        local kind = self.word(english.STREET_KINDS[..], turkish.STREET_KINDS[..])
+        if self.locale == Locale.Turkish { fmtAppend(&out, "{} {} No: {}", name, kind, self.between(1, 200)) }
+        else { fmtAppend(&out, "{} {} {}", self.between(1, 9999), name, kind) }
+        return out
+    }
+
+    /// A whole address on one line. City, state and the start of the post code belong together; the rest is made up.
+    fn address(self) -> String {
+        local out = self.street()
+        local place = self.place()
+        if self.locale == Locale.Turkish { fmtAppend(&out, ", {}{} {}/{}", place.post, &self.fill("###"), place.city, place.region) }
+        else { fmtAppend(&out, ", {}, {} {}{}", place.city, place.region, place.post, &self.fill("##")) }
+        return out
+    }
+
+    // Business
+
+    fn company(self) -> String {
+        return join(self.lastName().asStr(), " ", self.word(english.COMPANY_KINDS[..], turkish.COMPANY_KINDS[..]))
+    }
+
+    /// `Small Wooden Chair`.
+    fn product(self) -> String {
+        local out = join(self.word(english.ADJECTIVES[..], turkish.ADJECTIVES[..]), " ", self.word(english.MATERIALS[..], turkish.MATERIALS[..]))
+        out.push(b' ')
+        out.append(self.word(english.THINGS[..], turkish.THINGS[..]))
+        return out
+    }
+
+    /// `19.90`, from `low` to `high` whole units.
+    fn price(self, low: i64, high: i64) -> String {
+        local cents = self.between(low * 100, high * 100)
+        local out = String()
+        fmtAppend(&out, "{}.{}{}", cents / 100, cents / 10 % 10, cents % 10)
+        return out
+    }
+
+    // Internet: only names and addresses that are kept for examples, so nothing here reaches anyone
+
+    /// RFC 2606: nobody can own these.
+    fn mailHost(self) -> str { return self.pick(["example.com", "example.net", "example.org"][..]) }
+    fn email(self) -> String { return join(self.username().asStr(), "@", self.mailHost()) }
+
+    /// `lovelace.example`.
+    fn domain(self) -> String { return join(slugify(self.lastName().asStr()).asStr(), ".", "example") }
+    fn url(self) -> String { return join("https://", self.domain().asStr(), join("/", self.lorem(), "").asStr()) }
+
+    /// An address of RFC 5737.
+    fn ipv4(self) -> String {
+        local out = String(self.pick(["192.0.2.", "198.51.100.", "203.0.113."][..]))
+        fmtAppend(&out, "{}", self.between(1, 254))
+        return out
+    }
+
+    /// An address of RFC 3849.
+    fn ipv6(self) -> String {
+        local out = String("2001:db8")
+        for i in 0..6 {
+            out.push(b':')
+            self.hex(&out, 4)
+        }
+        return out
+    }
+
+    /// With the bit of addresses that no maker gave out.
+    fn mac(self) -> String {
+        local out = String("02")
+        for i in 0..5 {
+            out.push(b':')
+            self.hex(&out, 2)
+        }
+        return out
+    }
+
+    /// Version 4. Not for real use: whoever knows the seed knows the ids.
+    fn uuid(self) -> String {
+        local out = String()
+        self.hex(&out, 8)
+        out.push(b'-')
+        self.hex(&out, 4)
+        out.append("-4")
+        self.hex(&out, 3)
+        out.push(b'-')
+        out.push("89ab"[self.random.below(4) as usize])
+        self.hex(&out, 3)
+        out.push(b'-')
+        self.hex(&out, 12)
+        return out
+    }
+
+    /// `#0a3d62`.
+    fn color(self) -> String {
+        local out = String("#")
+        self.hex(&out, 6)
+        return out
+    }
+
+    fn hex(self, out: *String, digits: i32) {
+        local alphabet = "0123456789abcdef"
+        for i in 0..digits { out.push(alphabet[self.random.below(16) as usize]) }
+    }
+
+    // Time
+
+    /// A day of the years `first` to `last`, as YYYY-MM-DD.
+    fn date(self, first: i64, last: i64) -> String {
+        local day = civilFromDays(self.between(daysFromCivil(first, 1, 1), daysFromCivil(last, 12, 31)))
+        local out = String()
+        fmtAppend(&out, "{}-{}{}-{}{}", day.year, day.month / 10, day.month % 10, day.day / 10, day.day % 10)
+        return out
+    }
+
+    // Text
+
+    fn lorem(self) -> str { return self.pick(LOREM[..]) }
+
+    /// `count` words of filler text, with nothing but spaces between them.
+    fn words(self, count: i64) -> String {
+        local out = String()
+        for i in 0..count {
+            if i > 0 { out.push(b' ') }
+            out.append(self.lorem())
+        }
+        return out
+    }
+
+    /// 4 to 14 words.
+    fn sentence(self) -> String {
+        local text = self.words(self.between(4, 14))
+        local out = String()
+        out.push(text.asStr()[0] - 32)
+        out.append(text.asStr()[1..])
+        out.push(b'.')
+        return out
+    }
+
+    /// 3 to 6 sentences.
+    fn paragraph(self) -> String {
+        local out = self.sentence()
+        for i in 0..self.between(2, 5) {
+            out.push(b' ')
+            out.append(self.sentence().asStr())
+        }
+        return out
+    }
+}
+
+fn join(a: str, between: str, b: str) -> String {
+    local out = String(a)
+    out.append(between)
+    out.append(b)
+    return out
+}

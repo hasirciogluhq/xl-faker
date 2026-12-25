@@ -1,0 +1,6 @@
+[package]
+name = "xl-faker"
+description = "Fake names, addresses, companies and text for tests and demos"
+
+[dependencies]
+"github.com/hasirciogluhq/xl-slug" = "v0.1.1"
