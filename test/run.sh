@@ -17,6 +17,7 @@ modules=()
 while read -r name tag; do
   dir=$root/.xlang/cache/$name@$tag
   [ -d "$dir" ] || git -c advice.detachedHead=false clone -q --depth 1 --branch "$tag" "https://$name" "$dir" || exit 1
+  [ -f "$dir/index.xl" ] || dir=$dir/src
   modules+=(-M "$name=$dir")
 done < <(tr -d '\r' <"$root/xlang.toml" | sed -n 's/^"\(github.com[^"]*\)" *= *"\([^"]*\)"$/\1 \2/p')
 build() { "$xlc" "$1" -M "std=$std" --import std "${modules[@]}" -DfeatureDefaultAllocator=true -o "$2"; }
